@@ -406,3 +406,8 @@ body.hda-ui .application .window-header { background: var(--hda-head); color: va
 .message.hda-roll .dice-tooltip .dice-rolls .roll { color: var(--hda-bg); font-family: var(--hda-font-num); }
 .message.hda-roll .dice-tooltip .dice-rolls .roll.success, .message.hda-roll .dice-tooltip .dice-rolls .roll.max { color: #3d5a2a; }
 .message.hda-roll .dice-tooltip .dice-rolls .roll.failure, .message.hda-roll .dice-tooltip .dice-rolls .roll.min { color: var(--hda-accent); }
+
+/* 9. MINIMIZAR ------------------------------------------------------------- */
+/* O cairn.css dá min-height e min-width de 480px às fichas, e a janela
+   minimizada não encolhe até a barra de título. */
+.application.cairn.sheet.minimized { min-height: 0; min-width: 0; }
