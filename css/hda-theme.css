@@ -371,3 +371,38 @@ body.hda-ui .application .window-header { background: var(--hda-head); color: va
   color: var(--hda-ink) !important; font-family: var(--hda-font-title) !important; font-size: 30px !important;
   font-variant: normal; font-weight: 400; padding: 0 0 4px !important; height: auto !important;
 }
+
+/* 8. ROLAGENS COMUNS NO CHAT (sempre) -------------------------------------- */
+/* O hook renderChatMessageHTML marca com .hda-msg.hda-roll toda mensagem com
+   .dice-roll que não é cartão do sistema: /r, testes do upstream, outros módulos.
+   O fundo, a borda e o remetente vêm de .message.hda-msg (seção 3). */
+
+:is(.chat-log, .chat-popout, #chat-notifications) .message.hda-roll .flavor-text {
+  display: block; margin-top: 2px; color: var(--hda-muted);
+  font: 700 10px/1.3 var(--hda-font-body); letter-spacing: .14em; text-transform: uppercase;
+}
+.message.hda-roll .message-content { font-family: var(--hda-font-body); color: var(--hda-ink); }
+.message.hda-roll .dice-roll { cursor: pointer; }
+.message.hda-roll .dice-roll .dice-result {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px;
+  border-top: 1px solid var(--hda-blank); padding-top: 6px; margin: 0;
+}
+.message.hda-roll .dice-roll .dice-formula {
+  grid-column: 1; grid-row: 1; margin: 0; padding: 0; text-align: left;
+  background: none; border: none; border-radius: 0; box-shadow: none;
+  font: 12px var(--hda-font-body); color: var(--hda-muted);
+}
+.message.hda-roll .dice-roll .dice-total {
+  grid-column: 2; grid-row: 1; margin: 0; min-width: 40px; padding: 3px 8px; text-align: center;
+  background: none; border: 1px solid var(--hda-rule); border-radius: 3px; box-shadow: none;
+  font: 400 30px/1 var(--hda-font-num); color: var(--hda-ink);
+}
+.message.hda-roll .dice-roll .dice-total.success, .message.hda-roll .dice-roll .dice-total.critical { color: var(--hda-ok); border-color: #5d6b50; }
+.message.hda-roll .dice-roll .dice-total.failure, .message.hda-roll .dice-roll .dice-total.fumble { color: var(--hda-accent-text); border-color: var(--hda-accent); }
+.message.hda-roll .dice-roll .dice-tooltip { grid-column: 1 / -1; grid-row: 2; }
+.message.hda-roll .dice-tooltip .tooltip-part { background: var(--hda-field); border: 1px solid var(--hda-blank); border-radius: 3px; }
+.message.hda-roll .dice-tooltip .part-header { color: var(--hda-muted); font: 11.5px var(--hda-font-body); }
+.message.hda-roll .dice-tooltip .part-total { background: none; border: 1px solid var(--hda-blank); color: var(--hda-ink); }
+.message.hda-roll .dice-tooltip .dice-rolls .roll { color: var(--hda-bg); font-family: var(--hda-font-num); }
+.message.hda-roll .dice-tooltip .dice-rolls .roll.success, .message.hda-roll .dice-tooltip .dice-rolls .roll.max { color: #3d5a2a; }
+.message.hda-roll .dice-tooltip .dice-rolls .roll.failure, .message.hda-roll .dice-tooltip .dice-rolls .roll.min { color: var(--hda-accent); }

@@ -102,7 +102,11 @@ export function bindCard(message, html) {
   // O v14 não marca mais as mensagens fora do jogo; o tema de mesa precisa disso.
   if (message.style === CONST.CHAT_MESSAGE_STYLES.OOC) html.classList.add('ooc');
   const flags = cardFlags(message);
-  if (!flags?.card) return;
+  if (!flags?.card) {
+    // Rolagens comuns (/r, testes de outros módulos) ganham o visual dos cartões.
+    if (html.querySelector('.dice-roll')) html.classList.add('hda-msg', 'hda-roll');
+    return;
+  }
   html.classList.add('hda-msg');
   if (flags.card === 'curse') html.classList.add('hda-curse');
   for (const button of html.querySelectorAll('[data-hda-action]')) {
